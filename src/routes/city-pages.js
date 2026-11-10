@@ -113,6 +113,10 @@ function normalizeContent(content) {
   };
   result.popularServices.items = list(content.popularServices?.items, 'popularServices.items', ['id', 'name', 'description']);
   result.howItWorks.steps = list(content.howItWorks?.steps, 'howItWorks.steps', ['id', 'title', 'description']);
+  if (content.faqs !== undefined) {
+    result.faqs = section(content.faqs, 'faqs', ['title', 'description']);
+    result.faqs.items = list(content.faqs?.items, 'faqs.items', ['id', 'question', 'answer']);
+  }
   result.neighborhoods.areas = list(content.neighborhoods?.areas, 'neighborhoods.areas', ['id', 'name']);
   result.exploreServices.items = list(content.exploreServices?.items, 'exploreServices.items', ['id', 'title', 'description']);
   result.seoContentBlocks = result.seoContentBlocks.map((block, index) => {
@@ -152,16 +156,21 @@ function normalizeContent(content) {
     'popularServices',
     'howItWorks',
     'stats',
-    'neighborhoods',
+    'faqs',
     ...result.seoContentBlocks.map((block) => `seo:${block.id}`),
     'exploreServices',
   ];
-  const sectionOrder = content.sectionOrder === undefined
+  const requestedSectionOrder = content.sectionOrder === undefined
     ? expectedSectionOrder
     : content.sectionOrder;
-  if (!Array.isArray(sectionOrder) || !sectionOrder.every(isString)) {
+  if (!Array.isArray(requestedSectionOrder) || !requestedSectionOrder.every(isString)) {
     errors.push('sectionOrder must be an array of section keys');
   } else {
+    const sectionOrder = requestedSectionOrder.filter((key) => key !== 'neighborhoods');
+    if (!sectionOrder.includes('faqs')) {
+      const insertAt = sectionOrder.findIndex((key) => key.startsWith('seo:') || key === 'exploreServices');
+      sectionOrder.splice(insertAt < 0 ? sectionOrder.length : insertAt, 0, 'faqs');
+    }
     const expectedKeys = new Set(expectedSectionOrder);
     if (
       sectionOrder.length !== expectedSectionOrder.length
