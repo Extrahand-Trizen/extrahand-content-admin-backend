@@ -14,6 +14,7 @@ const taskSubSubcategoriesRouter = require('./routes/task-sub-subcategories');
 const authRouter = require('./routes/auth');
 const articlesRouter = require('./routes/articles');
 const adminRouter = require('./routes/admin');
+// Keep the JavaScript SEO route covered by the dev script's watch extensions.
 const seoPagesRouter = require('./routes/seo-pages');
 const blogsRouter = require('./routes/blogs');
 const cityPagesRouter = require('./routes/city-pages');

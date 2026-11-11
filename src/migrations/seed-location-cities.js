@@ -3,8 +3,16 @@ const mongoose = require('mongoose');
 const City = require('../models/City');
 
 const LOCATION_CITIES = [
+  { name: 'Hyderabad', slug: 'hyderabad' },
   { name: 'Mahabubnagar', slug: 'mahabubnagar' },
   { name: 'Siddipet', slug: 'siddipet' },
+  { name: 'Warangal', slug: 'warangal' },
+  { name: 'Karimnagar', slug: 'karimnagar' },
+  { name: 'Nalgonda', slug: 'nalgonda' },
+  { name: 'Nizamabad', slug: 'nizamabad' },
+  { name: 'Wanaparthy', slug: 'wanaparthy' },
+  { name: 'Sircilla', slug: 'sircilla' },
+  { name: 'Jadcherla', slug: 'jadcherla' },
 ];
 
 async function seedLocationCities() {

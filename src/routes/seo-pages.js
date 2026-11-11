@@ -22,6 +22,9 @@ const KNOWN_CITY_NAMES = {
   delhi: 'Delhi', chennai: 'Chennai', pune: 'Pune', kolkata: 'Kolkata',
   ahmedabad: 'Ahmedabad', surat: 'Surat', jaipur: 'Jaipur',
   noida: 'Noida', gurugram: 'Gurugram',
+  siddipet: 'Siddipet', mahabubnagar: 'Mahabubnagar', warangal: 'Warangal',
+  karimnagar: 'Karimnagar', nalgonda: 'Nalgonda', nizamabad: 'Nizamabad',
+  wanaparthy: 'Wanaparthy', sircilla: 'Sircilla', jadcherla: 'Jadcherla',
 };
 
 // Known area slugs per city — used for auto-creation when slug-string IDs are passed
