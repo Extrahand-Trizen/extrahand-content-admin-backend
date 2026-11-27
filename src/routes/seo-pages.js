@@ -411,6 +411,8 @@ router.post('/', authenticate, allowRoles('writer', 'reviewer', 'content_access_
       benefitsIncluded: contentData.benefitsIncluded || [],
       benefitsIncludedDescription: contentData.benefitsIncludedDescription || null,
       faqs: contentData.faqs || [],
+      sectionOrder: contentData.sectionOrder || [],
+      seoContentBlocks: contentData.seoContentBlocks || [],
       faqSchema,
       breadcrumbSchema,
       // Allow 'PENDING_APPROVAL' so frontend can create-and-submit in one request

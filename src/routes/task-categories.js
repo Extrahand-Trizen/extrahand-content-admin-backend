@@ -91,6 +91,15 @@ router.get('/', optionalAuth, async (req, res) => {
     if (author && isContentAccessManager) {
       filter.createdBy = author;
     }
+
+    if (typeof req.query.slugs === 'string') {
+      const requestedSlugs = [...new Set(
+        req.query.slugs.split(',').map((value) => value.trim()).filter(Boolean)
+      )];
+      if (requestedSlugs.length > 0) {
+        filter.slug = { $in: requestedSlugs };
+      }
+    }
     
     
     // Lean list: only fields needed for list view (avoids sending hero, staticTasks, earnings, etc.)
